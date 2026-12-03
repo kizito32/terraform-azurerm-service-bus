@@ -57,7 +57,6 @@ module "service_bus" {
   sku                          = "Premium"
   capacity                     = 2
   premium_messaging_partitions = 2
-  minimum_tls_version          = "1.3"
 
   identity = {
     type = "SystemAssigned"

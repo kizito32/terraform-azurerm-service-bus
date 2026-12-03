@@ -26,16 +26,16 @@ run "secure_defaults" {
   }
 }
 
-run "accepts_tls_1_3" {
+run "accepts_tls_1_2_explicitly" {
   command = plan
 
   variables {
-    minimum_tls_version = "1.3"
+    minimum_tls_version = "1.2"
   }
 
   assert {
-    condition     = azurerm_servicebus_namespace.this.minimum_tls_version == "1.3"
-    error_message = "TLS 1.3 should be accepted."
+    condition     = azurerm_servicebus_namespace.this.minimum_tls_version == "1.2"
+    error_message = "TLS 1.2 should be accepted."
   }
 }
 
@@ -44,6 +44,16 @@ run "rejects_an_outdated_tls_version" {
 
   variables {
     minimum_tls_version = "1.0"
+  }
+
+  expect_failures = [var.minimum_tls_version]
+}
+
+run "rejects_tls_1_3_until_the_provider_supports_it" {
+  command = plan
+
+  variables {
+    minimum_tls_version = "1.3"
   }
 
   expect_failures = [var.minimum_tls_version]

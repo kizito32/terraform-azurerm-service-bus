@@ -21,7 +21,7 @@ Setting these up by hand in the Azure portal is slow and easy to get subtly wron
 
 ## Features
 
-- **Secure defaults:** TLS 1.2 or later, and shared access keys switched **off**, so access is controlled through Microsoft Entra ID.
+- **Secure defaults:** TLS 1.2 minimum, and shared access keys switched **off**, so access is controlled through Microsoft Entra ID.
 - **Role-based access:** grant `Sender`, `Receiver` or `Owner` to any identity, for the whole namespace or for a single queue or topic.
 - **Queues, topics, subscriptions and filter rules** from plain maps, including SQL and correlation filters, forwarding and dead-lettering.
 - **Dead-lettering on by default** for expired messages and filter errors, so nothing is silently dropped.
@@ -96,7 +96,7 @@ Run `terraform init`, then `terraform plan`. The `azurerm` provider needs a subs
 
 | Setting | Default | Why |
 |---|---|---|
-| `minimum_tls_version` | `1.2` | Older TLS versions are retired. |
+| `minimum_tls_version` | `1.2` | Older TLS versions are retired. 1.2 is the only value accepted today, because the released provider does not accept 1.3 yet. |
 | `local_auth_enabled` | `false` | Shared access keys are long-lived secrets that are hard to rotate and audit. Entra ID identities are not. |
 | `dead_lettering_on_message_expiration` | `true` | Expired messages are kept for inspection instead of vanishing. |
 | `dead_lettering_on_filter_evaluation_error` | `true` | A broken filter does not silently drop messages. |

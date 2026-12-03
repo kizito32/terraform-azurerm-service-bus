@@ -118,13 +118,13 @@ variable "premium_messaging_partitions" {
 }
 
 variable "minimum_tls_version" {
-  description = "Minimum TLS version accepted by the namespace."
+  description = "Minimum TLS version accepted by the namespace. Only `1.2` is accepted: earlier versions are retired, and the released azurerm provider does not accept `1.3` yet."
   type        = string
   default     = "1.2"
 
   validation {
-    condition     = contains(["1.2", "1.3"], var.minimum_tls_version)
-    error_message = "minimum_tls_version must be 1.2 or 1.3."
+    condition     = var.minimum_tls_version == "1.2"
+    error_message = "minimum_tls_version must be \"1.2\". Earlier versions are retired, and the azurerm provider does not accept 1.3 yet."
   }
 }
 
