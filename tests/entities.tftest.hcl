@@ -58,7 +58,7 @@ run "queues_can_forward_messages" {
 
   variables {
     queues = {
-      incoming = { forward_to = "processed" }
+      incoming  = { forward_to = "processed" }
       processed = {}
     }
   }

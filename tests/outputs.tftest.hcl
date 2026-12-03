@@ -1,4 +1,31 @@
-mock_provider "azurerm" {}
+// Apply-mode tests make the real provider code parse resource IDs, so the mocked
+// resources need IDs in the shape Azure uses.
+mock_provider "azurerm" {
+  mock_resource "azurerm_servicebus_namespace" {
+    defaults = {
+      id       = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.ServiceBus/namespaces/sb-orders-dev"
+      endpoint = "https://sb-orders-dev.servicebus.windows.net:443/"
+    }
+  }
+
+  mock_resource "azurerm_servicebus_queue" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.ServiceBus/namespaces/sb-orders-dev/queues/orders"
+    }
+  }
+
+  mock_resource "azurerm_servicebus_topic" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.ServiceBus/namespaces/sb-orders-dev/topics/events"
+    }
+  }
+
+  mock_resource "azurerm_servicebus_subscription" {
+    defaults = {
+      id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test/providers/Microsoft.ServiceBus/namespaces/sb-orders-dev/topics/events/subscriptions/billing"
+    }
+  }
+}
 
 variables {
   resource_group_name = "rg-test"

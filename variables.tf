@@ -26,7 +26,8 @@ variable "name" {
   default     = null
 
   validation {
-    condition = var.name == null || (
+    # A conditional rather than ||, because older Terraform versions evaluate both sides
+    condition = var.name == null ? true : (
       can(regex("^[A-Za-z][A-Za-z0-9-]{4,48}[A-Za-z0-9]$", var.name))
       && !endswith(lower(var.name), "-sb")
       && !endswith(lower(var.name), "-mgmt")
@@ -100,7 +101,7 @@ variable "capacity" {
   default     = null
 
   validation {
-    condition     = var.capacity == null || contains([1, 2, 4, 8, 16], var.capacity)
+    condition     = var.capacity == null ? true : contains([1, 2, 4, 8, 16], var.capacity)
     error_message = "capacity must be one of: 1, 2, 4, 8, 16."
   }
 }
@@ -111,7 +112,7 @@ variable "premium_messaging_partitions" {
   default     = null
 
   validation {
-    condition     = var.premium_messaging_partitions == null || contains([0, 1, 2, 4], var.premium_messaging_partitions)
+    condition     = var.premium_messaging_partitions == null ? true : contains([0, 1, 2, 4], var.premium_messaging_partitions)
     error_message = "premium_messaging_partitions must be one of: 0, 1, 2, 4."
   }
 }
@@ -152,7 +153,7 @@ variable "identity" {
   default = null
 
   validation {
-    condition = var.identity == null || (
+    condition = var.identity == null ? true : (
       contains(["SystemAssigned", "UserAssigned", "SystemAssigned, UserAssigned"], var.identity.type)
       && (var.identity.type == "SystemAssigned" || length(var.identity.identity_ids) > 0)
     )
@@ -175,7 +176,7 @@ variable "network_rule_set" {
   default = null
 
   validation {
-    condition     = var.network_rule_set == null || contains(["Allow", "Deny"], var.network_rule_set.default_action)
+    condition     = var.network_rule_set == null ? true : contains(["Allow", "Deny"], var.network_rule_set.default_action)
     error_message = "network_rule_set.default_action must be Allow or Deny."
   }
 }

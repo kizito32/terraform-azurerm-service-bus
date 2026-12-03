@@ -21,12 +21,12 @@ resource "azurerm_role_assignment" "this" {
 
   lifecycle {
     precondition {
-      condition     = each.value.queue == null || contains(keys(var.queues), each.value.queue)
+      condition     = each.value.queue == null ? true : contains(keys(var.queues), each.value.queue)
       error_message = "Role assignment '${each.key}' targets a queue that is not defined in `queues`."
     }
 
     precondition {
-      condition     = each.value.topic == null || contains(keys(var.topics), each.value.topic)
+      condition     = each.value.topic == null ? true : contains(keys(var.topics), each.value.topic)
       error_message = "Role assignment '${each.key}' targets a topic that is not defined in `topics`."
     }
   }

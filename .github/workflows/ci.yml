@@ -105,15 +105,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Install terraform-docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(gh api repos/terraform-docs/terraform-docs/releases/latest --jq .tag_name)
+          curl -sSL "https://github.com/terraform-docs/terraform-docs/releases/download/${version}/terraform-docs-${version}-linux-amd64.tar.gz" | tar -xz terraform-docs
+          sudo mv terraform-docs /usr/local/bin/terraform-docs
+          terraform-docs --version
+
       - name: Generate the inputs and outputs tables
-        uses: terraform-docs/gh-actions@v1.4.1
-        with:
-          working-dir: .
-          config-file: .terraform-docs.yml
-          output-file: README.md
-          output-method: inject
-          git-push: "false"
-          fail-on-diff: "false"
+        run: terraform-docs .
 
       - name: Fail if README.md changed
         run: git diff --exit-code -- README.md
